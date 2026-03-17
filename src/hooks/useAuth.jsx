@@ -15,7 +15,7 @@ export const AuthProvider = ({ children }) => {
   const [user, setUser] = useState(null);
   const [loading, setLoading] = useState(true);
 
-  // 🔥 Load user from localStorage
+  // Load user from localStorage
   useEffect(() => {
     const storedUser = localStorage.getItem("user");
 
@@ -26,12 +26,12 @@ export const AuthProvider = ({ children }) => {
     setLoading(false);
   }, []);
 
-  // 🔥 LOGIN
+  // LOGIN
   const login = async (email, password) => {
     try {
       const res = await api.post("/auth/login", {
-        email,        // ✅ CORRECT FIELD
-        password,     // ✅ CORRECT FIELD
+        email,     
+        password,     
       });
 
       console.log("LOGIN SUCCESS:", res.data);
@@ -44,7 +44,7 @@ export const AuthProvider = ({ children }) => {
 
       setUser(user);
 
-      return { success: true, user }; // ✅ IMPORTANT
+      return { success: true, user }; //
 
     } catch (error) {
       console.log("LOGIN ERROR:", error.response?.data);
@@ -57,7 +57,7 @@ export const AuthProvider = ({ children }) => {
     }
   };
 
-  // 🔥 LOGOUT
+  // LOGOUT
   const logout = () => {
     localStorage.removeItem("token");
     localStorage.removeItem("user");
